@@ -4,7 +4,7 @@ Author: Vicky Bhandari
 Author URI: https://quickgamely.com
 Theme URI:  https://quickgamely.com/themes/quickgamely/
 Description: A high-performance, accessibility-ready multi-purpose theme designed for speed and versatility. Whether you are building a gaming hub, a technical portfolio, or a personal blog, this theme offers a lightweight framework with full keyboard navigation support. Features include a sleek off-canvas mobile drawer, customizable accent colors, and a clean, typography-focused design that ensures your content stands out across all devices.
-Version: 1.0.4.2.1
+Version: 1.0.4.2.3
 Tested up to: 6.9
 Requires PHP: 5.6
 License: GNU General Public License v2 or later
@@ -395,15 +395,14 @@ html {
 --------------------------------------------------------------*/
 
 :root {
-	--color-background: #FAFAFA;
-	--color-text-main: #222222;
-	--color-text-light: #555555;
-	--color-accent: #D4AF37;
-	/* Muted Gold */
-	--color-border: #EEEEEE;
-	--color-white: #FFFFFF;
+	--color-background: #faf9f5;
+	--color-text-main: #1c1917;
+	--color-text-light: #78716c;
+	--color-accent: #b8860b;
+	--color-border: #e7e5e4;
+	--color-white: #ffffff;
 
-	--font-heading: 'Playfair Display', serif;
+	--font-heading: 'Inter', serif;
 	--font-body: 'Inter', sans-serif;
 
 	--spacing-small: 1rem;
@@ -608,8 +607,8 @@ a:active {
 }
 
 a:focus {
-	outline: 2px solid #d4af37;
-    outline-offset: 2px;
+	outline: 2px solid #b8860b;
+	outline-offset: 2px;
 }
 
 a:hover,
@@ -714,14 +713,143 @@ textarea {
 /* Navigation
 --------------------------------------------- */
 .site-header .header-inner {
-	display: grid;
-	grid-template-columns: auto minmax(0, 1fr);
+	display: flex;
 	align-items: center;
 	gap: 1rem;
 }
 
 .site-header .site-branding {
 	min-width: 0;
+	flex: 0 0 auto;
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+}
+
+.header-search {
+	position: relative;
+	justify-self: end;
+}
+
+.header-search-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 0;
+	background: transparent;
+	color: var(--color-text-main);
+	box-shadow: none;
+}
+
+.header-search-toggle:hover {
+	color: var(--color-accent);
+}
+
+.header-search-toggle .search-close-icon {
+	display: none;
+	font-size: 1.1rem;
+	line-height: 1;
+}
+
+.header-search.is-open .header-search-toggle .search-open-icon {
+	display: none;
+}
+
+.header-search.is-open .header-search-toggle .search-close-icon {
+	display: inline-block;
+}
+
+.header-search-form {
+	position: absolute;
+	top: calc(100% + 0.5rem);
+	right: 0;
+	width: min(90vw, 320px);
+	padding: 0.5rem;
+	background: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: 8px;
+	box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+	transform: translateY(-6px);
+	transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+	z-index: 1001;
+}
+
+.header-search.is-open .header-search-form {
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transform: translateY(0);
+}
+
+.header-search-field-wrap {
+	position: relative;
+}
+
+.header-search-icon {
+	position: absolute;
+	top: 50%;
+	left: 0.9rem;
+	transform: translateY(-50%);
+	color: var(--color-text-light);
+	line-height: 1;
+	pointer-events: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.header-search-form .header-search-input {
+	display: block;
+	width: 100%;
+	height: 42px;
+	padding: 0 2.7rem 0 2.8rem;
+	border: 1px solid var(--color-border);
+	border-radius: 6px;
+	background: var(--color-white);
+	line-height: 42px;
+	box-sizing: border-box;
+	appearance: none;
+	-webkit-appearance: none;
+}
+
+.header-search-submit {
+	position: absolute;
+	top: 50%;
+	right: 0.6rem;
+	transform: translateY(-50%);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: var(--color-text-light);
+}
+
+.header-search-submit:hover {
+	color: var(--color-accent);
+}
+
+.header-search-form .header-search-input:focus {
+	outline: none;
+	border-color: var(--color-accent);
+	box-shadow: 0 0 0 3px rgba(0, 122, 204, 0.15);
+}
+
+.header-search-form .header-search-input::-webkit-search-decoration,
+.header-search-form .header-search-input::-webkit-search-cancel-button,
+.header-search-form .header-search-input::-webkit-search-results-button,
+.header-search-form .header-search-input::-webkit-search-results-decoration {
+	-webkit-appearance: none;
 }
 
 .site-title {
@@ -750,7 +878,7 @@ textarea {
 }
 
 .main-navigation {
-	justify-self: end;
+	margin-left: auto;
 	display: flex;
 	align-items: center;
 	width: auto;
@@ -759,16 +887,28 @@ textarea {
 @media (max-width: 991px) {
 	.site-header .header-inner {
 		display: grid;
-		grid-template-columns: 1fr;
-		align-items: start;
+		grid-template-columns: 1fr auto;
+		align-items: center;
 		gap: 0.75rem;
 	}
+
 	.site-header .site-branding,
 	.site-header .main-navigation {
 		width: 100%;
 	}
+
+	.site-header .site-branding {
+		grid-column: 1 / -1;
+	}
+
 	.main-navigation {
 		justify-self: stretch;
+		grid-column: 1 / 2;
+	}
+
+	.header-search {
+		grid-column: 2 / 3;
+		align-self: center;
 	}
 }
 
@@ -782,9 +922,12 @@ textarea {
 .main-menu-list a {
 	display: block;
 	text-decoration: none;
-	color: var(--color-text-main);
+	color: var(--qg-text-primary);
+	font-weight: 500;
+	text-transform: uppercase;
+	font-size: 14px;
+	padding: 5px 20px 5px 20px !important;
 	transition: color 0.3s ease;
-	padding: 15px 15px;
 	border-bottom: 1px solid var(--color-border);
 }
 
@@ -968,17 +1111,10 @@ textarea {
 	color: var(--color-text-light);
 }
 
-/* Disable sticky menu behavior */
-.site-header,
-.main-navigation,
-.sticky,
-.sticky-top,
-.position-sticky {
-	position: static !important;
-	top: auto !important;
-	left: auto !important;
-	right: auto !important;
-	width: 100% !important;
+/* Sticky post highlight (WP core class) */
+.sticky {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 4px;
 }
 
 .post,
@@ -1261,7 +1397,6 @@ textarea {
 	border-top: 1px solid var(--color-border);
 	padding: 2rem 0;
 	text-align: center;
-	margin-top: var(--spacing-large);
 }
 
 .footer-branding {

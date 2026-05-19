@@ -17,6 +17,9 @@
 	const drawer     = siteNavigation.querySelector( '.mobile-menu-drawer' );
 	const backdrop   = siteNavigation.querySelector( '.menu-backdrop' );
 	const menu       = siteNavigation.querySelector( 'ul' );
+	const headerSearch = document.querySelector( '[data-header-search]' );
+	const searchToggle = headerSearch ? headerSearch.querySelector( '.header-search-toggle' ) : null;
+	const searchInput  = headerSearch ? headerSearch.querySelector( '.header-search-input' ) : null;
 
 	// Hide toggle if there is no menu at all.
 	if ( ! menu ) {
@@ -107,6 +110,44 @@
 
 	if ( backdrop ) {
 		backdrop.addEventListener( 'click', closeMenu );
+	}
+
+	// Header search toggle behavior.
+	if ( headerSearch && searchToggle ) {
+		function openSearch() {
+			headerSearch.classList.add( 'is-open' );
+			searchToggle.setAttribute( 'aria-expanded', 'true' );
+			if ( searchInput ) {
+				searchInput.focus();
+			}
+		}
+
+		function closeSearch() {
+			headerSearch.classList.remove( 'is-open' );
+			searchToggle.setAttribute( 'aria-expanded', 'false' );
+		}
+
+		searchToggle.addEventListener( 'click', function ( event ) {
+			event.preventDefault();
+			event.stopPropagation();
+			if ( headerSearch.classList.contains( 'is-open' ) ) {
+				closeSearch();
+			} else {
+				openSearch();
+			}
+		} );
+
+		document.addEventListener( 'click', function ( event ) {
+			if ( ! headerSearch.contains( event.target ) ) {
+				closeSearch();
+			}
+		} );
+
+		document.addEventListener( 'keydown', function ( event ) {
+			if ( event.key === 'Escape' ) {
+				closeSearch();
+			}
+		} );
 	}
 
 	// -----------------------------------------------------------------------

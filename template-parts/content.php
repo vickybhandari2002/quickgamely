@@ -9,7 +9,8 @@
 
 ?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class('card border-0'); ?>>
+<?php $quickgamely_article_class = is_singular() ? 'single-post-article' : 'card border-0 post-card'; ?>
+<article id="post-<?php the_ID(); ?>" <?php post_class( $quickgamely_article_class ); ?>>
 	<?php if ( has_post_thumbnail() && ! is_singular() ) : ?>
 		<a href="<?php the_permalink(); ?>" class="text-decoration-none" aria-hidden="true" tabindex="-1">
 			<?php quickgamely_post_thumbnail(); ?>
@@ -18,8 +19,23 @@
 		<?php quickgamely_post_thumbnail(); ?>
 	<?php endif; ?>
 
-	<div class="card-body d-flex flex-column p-4">
+	<div class="<?php echo esc_attr( is_singular() ? 'entry-inner' : 'card-body d-flex flex-column p-4' ); ?>">
 		<header class="entry-header mb-3">
+			<?php if ( ! is_singular() && 'post' === get_post_type() ) : ?>
+				<?php
+				$quickgamely_categories = get_the_category();
+				$quickgamely_primary_cat = ! empty( $quickgamely_categories ) ? $quickgamely_categories[0] : null;
+				?>
+				<div class="post-card-topline mb-2">
+					<?php if ( $quickgamely_primary_cat ) : ?>
+						<a class="post-card-category" href="<?php echo esc_url( get_category_link( $quickgamely_primary_cat->term_id ) ); ?>">
+							<?php echo esc_html( $quickgamely_primary_cat->name ); ?>
+						</a>
+					<?php endif; ?>
+					<span class="post-card-date"><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></span>
+				</div>
+			<?php endif; ?>
+
 			<?php
 			if ( is_singular() ) :
 				the_title( '<h1 class="entry-title card-title fs-1 fw-bold mb-3">', '</h1>' );
@@ -69,7 +85,8 @@
 		</div><!-- .entry-content -->
 
 		<?php if ( ! is_singular() ) : ?>
-			<div class="entry-read-more mt-auto">
+			<div class="entry-read-more mt-auto d-flex align-items-center justify-content-between gap-2">
+				<span class="post-card-author"><?php echo esc_html( get_the_author() ); ?></span>
 				<a href="<?php echo esc_url( get_permalink() ); ?>" class="read-more-link text-uppercase small fw-bold text-decoration-none border-bottom border-2 pb-1"><?php esc_html_e( 'Read More', 'quickgamely' ); ?></a>
 			</div>
 		<?php endif; ?>

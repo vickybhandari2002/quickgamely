@@ -90,5 +90,24 @@
 			</nav><!-- #site-navigation -->
 			<?php endif; ?>
 
+			<div class="header-search" data-header-search>
+				<button class="header-search-toggle" type="button" aria-expanded="false" aria-controls="header-search-form">
+					<span class="search-open-icon" aria-hidden="true">
+						<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+							<circle cx="11" cy="11" r="7"></circle>
+							<line x1="16.65" y1="16.65" x2="21" y2="21"></line>
+						</svg>
+					</span>
+					<span class="search-close-icon" aria-hidden="true">&#x2715;</span>
+					<span class="screen-reader-text"><?php esc_html_e( 'Toggle search', 'quickgamely' ); ?></span>
+				</button>
+
+				<?php
+				$GLOBALS['quickgamely_header_search'] = true;
+				get_search_form();
+				unset( $GLOBALS['quickgamely_header_search'] );
+				?>
+			</div>
+
 		</div><!-- .header-inner -->
 	</header><!-- #masthead -->

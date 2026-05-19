@@ -6,7 +6,7 @@ Tags: custom-background, custom-logo, custom-menu, featured-images, threaded-com
 Requires at least: 4.5
 Tested up to: 6.9
 Requires PHP: 5.6
-Stable tag: 1.0.4.2.1
+Stable tag: 1.0.4.2.3
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -59,6 +59,16 @@ What's new in this version 1.0.4.2
 What's new in this version 1.0.4.2.1
 * Added theme and author URI
 
+What's new in this version 1.0.4.2.2
+* Improved overall UI
+* Added featured area.
+* Added color customizer feature.
+
+What's new in this version 1.0.4.2.3
+* Improved overall UI
+* Added header search bar.
+
+
 
 == Credits ==
 
@@ -67,5 +77,12 @@ What's new in this version 1.0.4.2.1
 * Fonts: Inter & Playfair Display from Google Fonts, SIL Open Font License, 1.1
 * Bootstrap v5.1.3 (https://getbootstrap.com/), (C) 2011-2021 The Bootstrap Authors & Twitter Inc [MIT](https://github.com/twbs/bootstrap/blob/main/LICENSE)
 * WPTT/webfont-loader - https://github.com/WPTT/webfont-loader - Distributed under the terms of the MIT License.
+
+* Images Visible in Screenshot are Licensed under Public Domain License CC0. 
+https://creativecommons.org/publicdomain/zero/1.0/
+
+1. https://stocksnap.io/photo/headphones-razer-6V6MOT4IDD
+2. https://pxhere.com/en/photo/555843
+3. https://pxhere.com/en/photo/701233
 
 * All other images in the theme including but not limited to logo in screenshot, placeholder thumbnail images & layout images in customizer have been created by Me(Vicky Bhandari) and fall under the GPL license of the theme.

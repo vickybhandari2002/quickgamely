@@ -9,7 +9,7 @@
 
 if ( ! defined( '_S_VERSION' ) ) {
 	// Replace the version number of the theme on each release.
-	define( '_S_VERSION', '1.0.4.2' );
+	define( '_S_VERSION', '1.0.4.2.3' );
 }
 
 /**
@@ -85,27 +85,11 @@ function quickgamely_setup() {
 	// Add theme support for selective refresh for widgets.
 	add_theme_support( 'customize-selective-refresh-widgets' );
 
-	// Add theme support for custom logo.
-	add_theme_support(
-		'custom-logo',
-		array(
-			'height'      => 100,
-			'width'       => 400,
-			'flex-width'  => true,
-			'flex-height' => true,
-		)
-	);
-
-	/**
-	 * Add support for core custom logo.
-	 *
-	 * @link https://codex.wordpress.org/Theme_Logo
-	 */
 	add_theme_support(
 		'custom-logo',
 		array(
 			'height'      => 250,
-			'width'       => 250,
+			'width'       => 400,
 			'flex-width'  => true,
 			'flex-height' => true,
 		)
@@ -121,7 +105,7 @@ add_action( 'after_setup_theme', 'quickgamely_setup' );
  * @global int $content_width
  */
 function quickgamely_content_width() {
-	$GLOBALS['content_width'] = apply_filters( 'quickgamely_content_width', 640 );
+	$GLOBALS['content_width'] = apply_filters( 'quickgamely_content_width', 900 );
 }
 add_action( 'after_setup_theme', 'quickgamely_content_width', 0 );
 
@@ -192,13 +176,6 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 
 
 function quickgamely_enqueue_assets() {
-	wp_enqueue_style(
-		'quickgamely-theme',
-		get_stylesheet_directory_uri() . '/style.css',
-		array(),
-		'1.0'
-	);
-
 	// Load all heading font options + Inter body font directly from Google Fonts.
 	wp_enqueue_style(
 		'quickgamely-fonts',
@@ -214,9 +191,9 @@ add_action( 'wp_enqueue_scripts', 'quickgamely_enqueue_assets' );
  * These cascade through the entire theme via var(--qg-*).
  */
 function quickgamely_dynamic_css() {
-	$accent    = get_theme_mod( 'quickgamely_accent_color',    '#d4af37' );
+	$accent    = get_theme_mod( 'quickgamely_accent_color',    '#b8860b' );
 	$header_bg = get_theme_mod( 'quickgamely_header_bg_color', '#ffffff' );
-	$body_bg   = get_theme_mod( 'quickgamely_body_bg_color',   '#f5f5f7' );
+	$body_bg   = get_theme_mod( 'quickgamely_body_bg_color',   '#faf9f5' );
 	$font_size = absint( get_theme_mod( 'quickgamely_font_size', 16 ) );
 	$font_key  = get_theme_mod( 'quickgamely_heading_font', 'inter' );
 
@@ -230,9 +207,9 @@ function quickgamely_dynamic_css() {
 
 	$font_size = max( 13, min( 22, $font_size ) );
 
-	$accent    = sanitize_hex_color( $accent )    ?: '#00e5ff';
-	$header_bg = sanitize_hex_color( $header_bg ) ?: '#0a0a0f';
-	$body_bg   = sanitize_hex_color( $body_bg )   ?: '#0d0d14';
+	$accent    = sanitize_hex_color( $accent )    ?: '#b8860b';
+	$header_bg = sanitize_hex_color( $header_bg ) ?: '#ffffff';
+	$body_bg   = sanitize_hex_color( $body_bg )   ?: '#faf9f5';
 
 	echo "<style id='quickgamely-dynamic-css'>
 :root {
@@ -245,4 +222,3 @@ function quickgamely_dynamic_css() {
 </style>\n";
 }
 add_action( 'wp_head', 'quickgamely_dynamic_css' );
-

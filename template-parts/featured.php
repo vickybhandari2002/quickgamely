@@ -62,8 +62,8 @@ $secondary_posts = get_posts( array(
 					<div class="featured-badges">
 						<span class="featured-badge"><?php echo esc_html( $badge_label ); ?></span>
 						<?php if ( $hero_cat_name ) : ?>
-							<a href="<?php echo $hero_cat_link; ?>" class="featured-cat-badge">
-								<?php echo $hero_cat_name; ?>
+							<a href="<?php echo esc_url( $hero_cat_link ); ?>" class="featured-cat-badge">
+								<?php echo esc_html( $hero_cat_name ); ?>
 							</a>
 						<?php endif; ?>
 					</div>
@@ -119,8 +119,8 @@ $secondary_posts = get_posts( array(
 
 					<div class="featured-secondary-body">
 						<?php if ( $s_cat_name ) : ?>
-							<a href="<?php echo $s_cat_link; ?>" class="featured-secondary-cat">
-								<?php echo $s_cat_name; ?>
+							<a href="<?php echo esc_url( $s_cat_link ); ?>" class="featured-secondary-cat">
+								<?php echo esc_html( $s_cat_name ); ?>
 							</a>
 						<?php endif; ?>
 						<h3 class="featured-secondary-title">

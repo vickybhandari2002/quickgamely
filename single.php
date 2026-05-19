@@ -11,7 +11,7 @@ get_header();
 ?>
 
 	<div class="container py-5">
-		<div class="row g-5">
+		<div class="row g-4">
 			<main id="primary" class="site-main col-lg-8">
 
 				<?php
@@ -35,11 +35,11 @@ get_header();
 				endwhile; // End of the loop.
 				?>
 
-			</main><!-- #main -->
+			</main><!-- #primary -->
 
-			<div class="col-lg-4">
+			<aside class="sidebar-outer col-lg-4">
 				<?php get_sidebar(); ?>
-			</div>
+			</aside>
 		</div><!-- .row -->
 	</div><!-- .container -->
 

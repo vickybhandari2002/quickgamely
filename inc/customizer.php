@@ -38,7 +38,7 @@ function quickgamely_customize_register( $wp_customize ) {
 	) );
 
 	$wp_customize->add_setting( 'quickgamely_accent_color', array(
-		'default'           => '#d4af37',
+		'default'           => '#b8860b',
 		'sanitize_callback' => 'sanitize_hex_color',
 		'transport'         => 'postMessage',
 	) );
@@ -59,7 +59,7 @@ function quickgamely_customize_register( $wp_customize ) {
 	) ) );
 
 	$wp_customize->add_setting( 'quickgamely_body_bg_color', array(
-		'default'           => '#f5f5f7',
+		'default'           => '#faf9f5',
 		'sanitize_callback' => 'sanitize_hex_color',
 		'transport'         => 'postMessage',
 	) );
